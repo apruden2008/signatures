@@ -45,7 +45,7 @@ pub enum Blake3State {
 impl Default for Blake3State {
     fn default() -> Self {
         PRINT_ONCE.call_once(|| {
-            println!("\n ⍆ Using BLAKE3 optimized hash function\n");
+            // println!("\n ⍆ Using BLAKE3 optimized hash function\n");
         });
         Blake3State::Absorbing {
             hasher: Hasher::new(),
@@ -61,7 +61,7 @@ impl Blake3State {
         match &mut self {
             Blake3State::Absorbing { hasher, buf } => {
                 if input.len() >= PARALLEL_THRESHOLD {
-                    println!("Using parallel absorb");
+                    // println!("Using parallel absorb");
                     if !buf.is_empty() {
                         hasher.update(buf);
                         buf.clear();
